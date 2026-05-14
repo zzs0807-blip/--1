@@ -1,0 +1,1713 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Lingma · 移动端设计稿 v0.1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700&family=ZCOOL+XiaoWei&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
+<style>
+  /* ──────────────────────────────────────────────────────────── */
+  /*  Lingma 移动端设计稿                                            */
+  /*  · 单文件、零依赖（除 Google Fonts），Safari/Chrome 双击即看      */
+  /*  · 7 屏并排：主页 / 登录 / 命主列表 / 追问 / 命盘 / 解盘 / 新建    */
+  /* ──────────────────────────────────────────────────────────── */
+
+  :root {
+    --bg-deep:   #ebe6db;      /* 全页深暖米 */
+    --bg-base:   #f3f2ed;      /* 卡片底 */
+    --bg-card:   rgba(255,255,255,0.72);
+    --bg-elev:   rgba(255,255,255,0.88);
+    --gold:        #a67c52;
+    --gold-bright: #c9a985;
+    --gold-ember:  #8c6837;
+    --gold-glow:   rgba(166,124,82,0.22);
+    --gold-border: rgba(166,124,82,0.20);
+    --ink:       #272018;
+    --ink-soft:  #4a4036;
+    --ink-mute:  rgba(39,32,24,0.55);
+    --violet:    #8d75bf;
+    --cinnabar:  #c44a3e;
+    --jade:      #6f9a78;
+    --border:    rgba(166,124,82,0.18);
+
+    --brush: 'Ma Shan Zheng', 'ZCOOL XiaoWei', 'STKaiti', 'KaiTi', cursive;
+    --ui:    'Inter', 'Noto Sans SC', 'PingFang SC', system-ui, sans-serif;
+
+    --r-card: 18px;
+    --r-pill: 999px;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: var(--ui);
+    color: var(--ink);
+    background:
+      radial-gradient(ellipse 80% 50% at 50% 0%,   rgba(201,169,133,0.30), transparent 60%),
+      radial-gradient(circle   at 10% 90%,         rgba(166,124,82,0.10),  transparent 40%),
+      radial-gradient(circle   at 90% 10%,         rgba(201,169,133,0.12), transparent 40%),
+      var(--bg-deep);
+    background-attachment: fixed;
+    min-height: 100vh;
+    padding: 48px 24px 80px;
+  }
+
+  /* 整页顶部介绍 */
+  .doc-head {
+    max-width: 1280px;
+    margin: 0 auto 36px;
+    text-align: center;
+  }
+  .doc-head h1 {
+    font-family: var(--brush);
+    font-weight: 400;
+    font-size: 56px;
+    letter-spacing: 0.08em;
+    margin: 0 0 12px;
+    color: var(--gold-ember);
+    text-shadow: 0 1px 0 rgba(255,255,255,0.6);
+  }
+  .doc-head p {
+    margin: 4px 0;
+    color: var(--ink-soft);
+    font-size: 15px;
+  }
+  .doc-head .tag {
+    display: inline-block;
+    margin-top: 14px;
+    font-size: 12px;
+    letter-spacing: 0.25em;
+    color: var(--gold);
+    border: 1px solid var(--gold-border);
+    border-radius: var(--r-pill);
+    padding: 6px 18px;
+    background: rgba(255,255,255,0.5);
+  }
+
+  /* 手机阵列 */
+  .stage {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px 36px;
+    justify-content: center;
+    max-width: 1640px;
+    margin: 0 auto;
+  }
+
+  /* ── 手机外壳 ── */
+  .phone {
+    width: 360px;
+    height: 780px;
+    position: relative;
+    border-radius: 48px;
+    padding: 14px;
+    background: linear-gradient(160deg, #1a1612, #0a0807);
+    box-shadow:
+      0 30px 60px -10px rgba(60,42,28,0.45),
+      0 18px 40px -10px rgba(60,42,28,0.35),
+      0 0 0 2px rgba(0,0,0,0.6),
+      inset 0 0 0 1px rgba(255,255,255,0.04);
+  }
+  .phone::before {
+    /* 侧键 */
+    content: '';
+    position: absolute;
+    left: -2px; top: 130px;
+    width: 3px; height: 60px;
+    background: #2a221a;
+    border-radius: 2px;
+  }
+  .phone::after {
+    content: '';
+    position: absolute;
+    right: -2px; top: 170px;
+    width: 3px; height: 90px;
+    background: #2a221a;
+    border-radius: 2px;
+  }
+  .screen {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 36px;
+    overflow: hidden;
+    background: var(--bg-base);
+    isolation: isolate;
+  }
+  .screen::before {
+    /* 云纹背景层（CSS 模拟，避免依赖外部资源） */
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 140% 100% at 50% 0%, rgba(201,169,133,0.28), transparent 55%),
+      radial-gradient(circle at 18% 88%, rgba(166,124,82,0.10), transparent 40%),
+      radial-gradient(circle at 80% 12%, rgba(201,169,133,0.10), transparent 40%);
+    z-index: -1;
+  }
+
+  /* Dynamic Island + 状态栏 */
+  .island {
+    position: absolute;
+    top: 8px; left: 50%;
+    transform: translateX(-50%);
+    width: 110px; height: 28px;
+    background: #000;
+    border-radius: 999px;
+    z-index: 30;
+  }
+  .statusbar {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 26px 0;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink);
+    z-index: 20;
+  }
+  .statusbar .icons { display: flex; gap: 6px; opacity: 0.8; font-size: 10px; }
+  /* home indicator */
+  .home-ind {
+    position: absolute;
+    bottom: 8px; left: 50%;
+    transform: translateX(-50%);
+    width: 124px; height: 5px;
+    background: rgba(39,32,24,0.45);
+    border-radius: 999px;
+    z-index: 30;
+  }
+
+  /* 每屏的可滚动内容 */
+  .view {
+    position: absolute;
+    inset: 44px 0 24px;          /* 留出状态栏与 home indicator */
+    padding: 14px 18px 22px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: none;
+  }
+  .view::-webkit-scrollbar { display: none; }
+
+  /* 公共：屏幕标题条 */
+  .screen-label {
+    position: absolute;
+    bottom: -36px; left: 50%;
+    transform: translateX(-50%);
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+  .screen-label b {
+    color: var(--gold-ember);
+    font-weight: 700;
+    margin-right: 8px;
+  }
+
+  /* —————— 通用组件 —————— */
+  .brand-row { display: flex; align-items: center; gap: 8px; }
+  .brand-dot {
+    width: 28px; height: 28px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+  }
+  .brand-name { font-size: 14px; font-weight: 700; letter-spacing: 0.01em; }
+
+  .btn-gold {
+    background: linear-gradient(160deg, var(--gold-bright), var(--gold));
+    color: #fff;
+    border: 0;
+    padding: 10px 18px;
+    border-radius: var(--r-pill);
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    box-shadow: 0 4px 12px var(--gold-glow);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink-soft);
+    border: 1px solid var(--border);
+    padding: 9px 16px;
+    border-radius: var(--r-pill);
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .pill {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    background: rgba(255,255,255,0.55);
+    border: 1px solid var(--gold-border);
+    padding: 4px 10px;
+    border-radius: var(--r-pill);
+  }
+  .card {
+    background: var(--bg-card);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid var(--border);
+    border-radius: var(--r-card);
+    padding: 14px;
+  }
+
+  /* —————— ① 主页（与桌面 LandingPage 一致，仅响应式降级） —————— */
+  .view.landing { padding: 0; }
+  .view.landing > * { padding-left: 18px; padding-right: 18px; }
+  .view.landing .topbar { padding-top: 14px; padding-bottom: 8px; }
+
+  .lp-hero { padding-top: 18px; padding-bottom: 28px; position: relative; }
+  .lp-h1 {
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.18;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin: 0;
+  }
+  .lp-h1 + .lp-h1 { margin-top: 8px; }
+  .lp-h1.pale { color: rgba(39,32,24,0.38); }
+  .lp-side {
+    margin-top: 26px;
+    padding: 14px 16px;
+    background: rgba(255,255,255,0.55);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+  }
+  .lp-side-title { font-size: 15px; font-weight: 700; color: var(--ink); margin: 0 0 6px; letter-spacing: 0.02em; }
+  .lp-side-desc { font-size: 12px; color: var(--ink-mute); line-height: 1.6; margin: 0 0 14px; }
+  .lp-cta { display: flex; align-items: center; gap: 12px; }
+  .lp-cta-main { padding: 10px 22px; font-size: 13px; }
+  .lp-cta-sub { font-size: 12px; color: var(--ink-mute); }
+
+  .lp-div {
+    height: 1px;
+    margin: 12px 18px;
+    background: linear-gradient(90deg, transparent, var(--gold-border), transparent);
+  }
+
+  .lp-product { padding-top: 14px; padding-bottom: 22px; position: relative; }
+  .lp-product-head { position: relative; text-align: center; padding: 28px 4px 12px; }
+  .lp-watermark {
+    position: absolute;
+    top: 2px; left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--brush);
+    font-size: 60px;
+    color: rgba(166,124,82,0.10);
+    line-height: 1;
+    letter-spacing: 0.04em;
+    pointer-events: none;
+    user-select: none;
+    white-space: nowrap;
+  }
+  .lp-product-title {
+    position: relative;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--ink);
+    margin: 0 0 10px;
+  }
+  .lp-product-sub { font-size: 13px; color: var(--ink-mute); margin: 0; }
+  .lp-product-desc { font-size: 12.5px; color: var(--ink-soft); line-height: 1.7; margin: 14px 0 18px; }
+  .lp-product-shot {
+    background: rgba(255,255,255,0.86);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px;
+    box-shadow: 0 14px 36px rgba(60,42,28,0.14);
+  }
+  .shot-bar { display: flex; gap: 4px; margin-bottom: 8px; }
+  .shot-bar span {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: rgba(166,124,82,0.30);
+  }
+  .shot-grid {
+    display: grid;
+    grid-template-columns: 60px 1fr 1.1fr;
+    gap: 4px;
+    height: 132px;
+  }
+  .shot-sidebar {
+    background: rgba(166,124,82,0.05);
+    border-radius: 6px;
+    padding: 6px 4px;
+    font-size: 8px; color: var(--ink-mute);
+  }
+  .shot-row {
+    padding: 5px 6px;
+    border-radius: 4px;
+    margin-bottom: 3px;
+    border: 1px solid transparent;
+  }
+  .shot-row.active {
+    background: #fff;
+    border-color: var(--gold-border);
+    color: var(--gold-ember);
+    font-weight: 600;
+  }
+  .shot-chat {
+    background: rgba(243,242,237,0.6);
+    border-radius: 6px;
+    padding: 6px;
+    display: flex; flex-direction: column; gap: 4px;
+    font-size: 8px;
+  }
+  .shot-bubble {
+    padding: 4px 8px;
+    border-radius: 8px;
+    align-self: flex-end;
+    background: rgba(141,117,191,0.16);
+    color: var(--ink-soft);
+    border: 1px solid rgba(141,117,191,0.28);
+  }
+  .shot-bubble.ai {
+    align-self: flex-start;
+    background: rgba(255,255,255,0.85);
+    border: 1px solid var(--border);
+    color: var(--ink-soft);
+  }
+  .shot-input {
+    margin-top: auto;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px 8px;
+    color: rgba(39,32,24,0.32);
+  }
+  .shot-board {
+    background: rgba(255,255,255,0.7);
+    border-radius: 6px;
+    padding: 6px;
+    display: flex; flex-direction: column; gap: 4px;
+    font-size: 8px;
+  }
+  .shot-board-tabs {
+    display: flex; gap: 4px;
+    font-size: 8px;
+  }
+  .shot-board-tabs b {
+    background: linear-gradient(160deg, var(--gold-bright), var(--gold));
+    color: #fff;
+    padding: 2px 6px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+  .shot-board-tabs span {
+    padding: 2px 6px; color: var(--ink-mute);
+  }
+  .shot-board-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    flex: 1;
+  }
+  .shot-board-grid div {
+    background: rgba(166,124,82,0.06);
+    border-radius: 3px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--brush);
+    font-size: 13px;
+    color: var(--gold-ember);
+  }
+  .shot-board-grid div.hl {
+    background: rgba(196,74,62,0.12);
+    color: var(--cinnabar);
+    border: 1px solid rgba(196,74,62,0.30);
+  }
+
+  .lp-systems { padding-top: 18px; padding-bottom: 22px; }
+  .lp-sys-title {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-align: center;
+    color: var(--ink);
+    margin: 0 0 8px;
+  }
+  .lp-sys-sub {
+    font-size: 12px;
+    color: var(--ink-mute);
+    text-align: center;
+    margin: 0 0 16px;
+    line-height: 1.6;
+  }
+  .lp-counters {
+    display: flex; justify-content: center; gap: 24px;
+    margin-bottom: 22px;
+  }
+  .lp-counters > div { text-align: center; }
+  .lp-counters b {
+    display: block;
+    font-family: var(--brush);
+    font-size: 36px;
+    color: var(--gold-ember);
+    letter-spacing: 0.04em;
+    line-height: 1;
+  }
+  .lp-counters small {
+    font-size: 10px; color: var(--ink-mute);
+    letter-spacing: 0.2em; margin-top: 2px; display: block;
+  }
+  .lp-sys-card {
+    background: rgba(255,255,255,0.6);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 12px;
+    text-align: center;
+  }
+  .lp-sys-art {
+    width: 96px; height: 96px;
+    margin: 0 auto 10px;
+  }
+  .lp-sys-art svg { width: 100%; height: 100%; }
+  .lp-sys-card h4 {
+    margin: 0 0 8px;
+    font-size: 16px; font-weight: 700;
+    color: var(--ink);
+  }
+  .lp-sys-card h4 small {
+    display: block;
+    font-size: 10px;
+    color: var(--ink-mute);
+    letter-spacing: 0.18em;
+    margin-top: 2px;
+    font-weight: 500;
+  }
+  .lp-sys-card p {
+    font-size: 11.5px;
+    color: var(--ink-soft);
+    line-height: 1.65;
+    margin: 0;
+    text-align: left;
+  }
+
+  .lp-foot-cta {
+    padding-top: 22px; padding-bottom: 22px;
+    background: linear-gradient(180deg, transparent, rgba(255,255,255,0.55));
+    border-top: 1px solid var(--border);
+    text-align: center;
+  }
+  .lp-foot-cta h4 {
+    margin: 0 0 6px;
+    font-size: 18px; font-weight: 700;
+    color: var(--ink);
+  }
+  .lp-foot-cta p {
+    margin: 0 0 14px;
+    font-size: 12px; color: var(--ink-mute);
+  }
+
+  .lp-foot {
+    padding-top: 18px; padding-bottom: 24px;
+    font-size: 10px;
+    color: var(--ink-mute);
+    text-align: center;
+    line-height: 1.7;
+    letter-spacing: 0.05em;
+  }
+
+  /* —————— ② 登录弹窗 —————— */
+  .modal-dim {
+    position: absolute; inset: 0;
+    background: rgba(20, 15, 10, 0.48);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    z-index: 5;
+  }
+  .modal {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: linear-gradient(180deg, #fbf9f4, #f3f2ed);
+    border-top-left-radius: 28px;
+    border-top-right-radius: 28px;
+    padding: 24px 22px 30px;
+    z-index: 10;
+    box-shadow: 0 -10px 40px rgba(60,42,28,0.20);
+  }
+  .modal .grip {
+    width: 42px; height: 4px;
+    background: rgba(166,124,82,0.35);
+    border-radius: 999px;
+    margin: 0 auto 18px;
+  }
+  .modal h3 {
+    margin: 0 0 4px;
+    font-size: 22px;
+    font-weight: 700;
+  }
+  .modal .h-sub { color: var(--ink-mute); font-size: 12px; margin-bottom: 22px; }
+  .form-field {
+    display: block;
+    margin-bottom: 12px;
+  }
+  .form-field label {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .form-field input {
+    width: 100%;
+    background: rgba(255,255,255,0.9);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--ink);
+  }
+  .form-field input::placeholder { color: rgba(39,32,24,0.30); }
+  .modal .full-cta {
+    width: 100%;
+    background: linear-gradient(160deg, var(--gold-bright), var(--gold));
+    color: #fff; border: 0;
+    padding: 14px;
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    box-shadow: 0 6px 20px var(--gold-glow);
+    margin-top: 8px;
+  }
+  .modal .switch-mode {
+    text-align: center;
+    margin-top: 14px;
+    font-size: 12px;
+    color: var(--ink-mute);
+  }
+  .modal .switch-mode a {
+    color: var(--gold);
+    text-decoration: none;
+    font-weight: 600;
+    margin-left: 4px;
+  }
+
+  /* —————— ③ 命主列表（AppEntry / 抽屉） —————— */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .topbar .menu-btn {
+    width: 36px; height: 36px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.7);
+    border: 1px solid var(--border);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 3px;
+  }
+  .topbar .menu-btn span {
+    width: 14px; height: 1.5px;
+    background: var(--ink-soft);
+    border-radius: 1px;
+  }
+  .topbar .menu-btn span:nth-child(2) { width: 10px; }
+  .topbar .user-pill {
+    display: flex; align-items: center; gap: 6px;
+    padding: 6px 10px 6px 6px;
+    background: rgba(255,255,255,0.7);
+    border: 1px solid var(--border);
+    border-radius: var(--r-pill);
+    font-size: 11px;
+  }
+  .topbar .user-pill .ava {
+    width: 24px; height: 24px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700;
+  }
+
+  .section-title {
+    font-family: var(--brush);
+    font-size: 26px;
+    color: var(--gold-ember);
+    letter-spacing: 0.10em;
+    margin: 8px 0 10px;
+    display: flex; align-items: baseline; gap: 10px;
+  }
+  .section-title small {
+    font-family: var(--ui);
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--ink-mute);
+    font-weight: 600;
+  }
+
+  .profile-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px;
+    margin-bottom: 10px;
+    background: rgba(255,255,255,0.7);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+  }
+  .profile-item.active {
+    background: rgba(255,255,255,0.92);
+    border-color: var(--gold-border);
+    box-shadow: 0 4px 16px rgba(166,124,82,0.10);
+  }
+  .profile-item .gx {
+    width: 38px; height: 38px;
+    border-radius: 11px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--brush);
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .profile-item .gx.m {
+    background: rgba(141,117,191,0.14);
+    color: var(--violet);
+    border: 1px solid rgba(141,117,191,0.30);
+  }
+  .profile-item .gx.f {
+    background: rgba(196,74,62,0.12);
+    color: var(--cinnabar);
+    border: 1px solid rgba(196,74,62,0.28);
+  }
+  .profile-item .meta { flex: 1; min-width: 0; }
+  .profile-item .name { font-size: 14px; font-weight: 600; }
+  .profile-item .sub  { font-size: 11px; color: var(--ink-mute); margin-top: 2px; }
+  .profile-item .dot  { font-size: 14px; color: var(--gold); }
+
+  .add-btn {
+    width: 100%;
+    margin-top: 8px;
+    background: linear-gradient(160deg, var(--gold-bright), var(--gold));
+    color: #fff;
+    border: 0;
+    padding: 14px;
+    border-radius: 14px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    box-shadow: 0 6px 20px var(--gold-glow);
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+
+  /* —————— ④ 聊天屏 —————— */
+  .chat-header {
+    display: flex; align-items: center; gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 12px;
+  }
+  .chat-header .ava {
+    width: 38px; height: 38px;
+    border-radius: 12px;
+    background: rgba(141,117,191,0.14);
+    color: var(--violet);
+    border: 1px solid rgba(141,117,191,0.30);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--brush); font-size: 20px;
+  }
+  .chat-header .name { font-size: 13px; font-weight: 600; }
+  .chat-header .status {
+    font-size: 11px; color: var(--ink-mute); font-style: italic;
+    display: flex; align-items: center; gap: 4px;
+  }
+  .chat-header .status::before {
+    content: ''; width: 6px; height: 6px;
+    background: var(--jade); border-radius: 999px;
+  }
+
+  .msg { display: flex; margin: 8px 0; }
+  .msg.from-me { justify-content: flex-end; }
+  .msg .bubble {
+    max-width: 78%;
+    padding: 10px 14px;
+    font-size: 13px;
+    line-height: 1.55;
+    border-radius: 18px;
+  }
+  .msg .ava-sm {
+    width: 26px; height: 26px;
+    border-radius: 8px;
+    background: rgba(141,117,191,0.14);
+    color: var(--violet);
+    border: 1px solid rgba(141,117,191,0.30);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--brush); font-size: 14px;
+    margin-right: 8px;
+    flex-shrink: 0;
+  }
+  .msg.from-ai .bubble {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-top-left-radius: 4px;
+    color: var(--ink);
+  }
+  .msg.from-me .bubble {
+    background: linear-gradient(135deg, rgba(141,117,191,0.20), rgba(141,117,191,0.10));
+    border: 1px solid rgba(141,117,191,0.32);
+    color: var(--ink);
+    border-bottom-right-radius: 4px;
+  }
+  .msg .bubble strong { color: var(--gold-ember); }
+  .typing-cursor {
+    display: inline-block;
+    width: 2px; height: 14px;
+    background: var(--gold);
+    margin-left: 2px;
+    vertical-align: middle;
+    animation: blink 1s steps(2) infinite;
+  }
+  @keyframes blink { 50% { opacity: 0.2; } }
+
+  .input-row {
+    position: absolute;
+    left: 14px; right: 14px;
+    bottom: 60px;  /* 让位给 tab bar */
+    display: flex; gap: 8px;
+    background: rgba(255,255,255,0.92);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 6px 6px 16px;
+    backdrop-filter: blur(8px);
+  }
+  .input-row input {
+    flex: 1; border: 0; background: transparent;
+    font-size: 13px; font-family: inherit; outline: none;
+    color: var(--ink);
+  }
+  .input-row .send {
+    width: 36px; height: 36px;
+    border-radius: 999px;
+    background: linear-gradient(160deg, var(--gold-bright), var(--gold));
+    color: #fff; border: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--brush);
+    font-size: 16px;
+  }
+
+  /* 底部 Tab Bar */
+  .tabbar {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 60px;
+    background: linear-gradient(180deg, rgba(243,242,237,0.45), rgba(243,242,237,0.92));
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center;
+    padding: 0 8px;
+    z-index: 25;
+  }
+  .tabbar .tab {
+    flex: 1;
+    display: flex; flex-direction: column;
+    align-items: center; gap: 3px;
+    padding: 6px 4px;
+    color: var(--ink-mute);
+    font-size: 10px;
+    letter-spacing: 0.05em;
+    border-radius: 12px;
+  }
+  .tabbar .tab .glyph {
+    font-family: var(--brush);
+    font-size: 22px;
+    line-height: 1;
+  }
+  .tabbar .tab.active {
+    color: var(--gold-ember);
+  }
+  .tabbar .tab.active .glyph {
+    color: var(--gold);
+    text-shadow: 0 0 10px var(--gold-glow);
+  }
+
+  /* —————— ⑤ 八字命盘屏 —————— */
+  .chart-header {
+    display: flex; align-items: center; gap: 10px;
+    padding: 6px 0 14px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 14px;
+  }
+  .chart-header .gx {
+    width: 32px; height: 32px;
+    border-radius: 10px;
+    background: rgba(141,117,191,0.14);
+    color: var(--violet);
+    border: 1px solid rgba(141,117,191,0.30);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--brush); font-size: 15px;
+  }
+  .chart-header .who { flex: 1; min-width: 0; }
+  .chart-header .who .n { font-size: 14px; font-weight: 700; }
+  .chart-header .who .b { font-size: 10px; color: var(--ink-mute); margin-top: 2px; }
+  .chart-header .swap {
+    font-size: 18px; color: var(--gold);
+  }
+
+  .seg {
+    display: flex; gap: 6px;
+    padding: 4px;
+    background: rgba(255,255,255,0.6);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+  .seg button {
+    flex: 1;
+    border: 0;
+    background: transparent;
+    padding: 7px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    color: var(--ink-mute);
+    font-weight: 500;
+  }
+  .seg button.active {
+    background: linear-gradient(160deg, var(--gold-bright), var(--gold));
+    color: #fff;
+    box-shadow: 0 4px 12px var(--gold-glow);
+  }
+
+  .bazi-grid {
+    display: grid;
+    grid-template-columns: 56px repeat(4, 1fr);
+    background: rgba(255,255,255,0.78);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    font-size: 11px;
+  }
+  .bazi-grid .cell {
+    padding: 8px 4px;
+    text-align: center;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    color: var(--ink-soft);
+  }
+  .bazi-grid .cell:last-child { border-right: 0; }
+  .bazi-grid .row-h .cell {
+    background: rgba(166,124,82,0.05);
+    font-weight: 600;
+    color: var(--gold-ember);
+  }
+  .bazi-grid .col-l { color: var(--ink-mute); font-weight: 500; background: rgba(166,124,82,0.04); }
+  .bazi-grid .stem {
+    font-family: var(--brush);
+    font-size: 22px;
+    color: var(--gold-ember);
+  }
+  .bazi-grid .stem.day { color: var(--cinnabar); }
+  .bazi-grid .branch {
+    font-family: var(--brush);
+    font-size: 22px;
+    color: var(--gold);
+  }
+  .bazi-grid .branch.day { color: var(--cinnabar); }
+  .bazi-grid .small { font-size: 9.5px; line-height: 1.4; color: var(--ink-mute); }
+
+  .five-elements {
+    margin-top: 18px;
+    background: rgba(255,255,255,0.7);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 14px;
+  }
+  .fe-title { font-size: 11px; color: var(--gold); letter-spacing: 0.18em; margin-bottom: 10px; }
+  .fe-bar { display: flex; flex-direction: column; gap: 8px; }
+  .fe-bar .row {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 11px; color: var(--ink-soft);
+  }
+  .fe-bar .row span:first-child {
+    width: 24px; font-family: var(--brush); font-size: 14px; color: var(--gold-ember);
+  }
+  .fe-bar .row .track {
+    flex: 1; height: 6px;
+    background: rgba(166,124,82,0.10);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .fe-bar .row .fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold-bright), var(--gold));
+    border-radius: 4px;
+  }
+  .fe-bar .row .num { width: 16px; text-align: right; color: var(--ink-mute); }
+
+  .kline-mini {
+    margin-top: 18px;
+    background: rgba(255,255,255,0.7);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+  }
+  .kline-mini .title {
+    font-size: 11px; color: var(--gold); letter-spacing: 0.18em; margin-bottom: 10px;
+    display: flex; justify-content: space-between;
+  }
+
+  /* —————— ⑥ 命理解盘屏 —————— */
+  .report h1 {
+    font-family: var(--brush);
+    font-size: 26px;
+    color: var(--gold-ember);
+    margin: 4px 0 14px;
+    letter-spacing: 0.06em;
+  }
+  .report h2 {
+    font-size: 14px;
+    margin: 16px 0 8px;
+    color: var(--ink);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .report h2::before {
+    content: '';
+    width: 3px; height: 14px;
+    background: var(--gold);
+    border-radius: 2px;
+  }
+  .report p {
+    font-size: 12.5px;
+    line-height: 1.75;
+    color: var(--ink-soft);
+    margin: 0 0 12px;
+  }
+  .report .quote {
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--gold-ember);
+    background: rgba(255,255,255,0.55);
+    border-left: 3px solid var(--gold);
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin: 10px 0 14px;
+    font-style: italic;
+  }
+  .report ul { padding-left: 1.2em; margin: 0 0 14px; }
+  .report ul li { font-size: 12.5px; line-height: 1.75; color: var(--ink-soft); margin-bottom: 4px; }
+
+  /* —————— ⑦ 新建命盘表单 —————— */
+  .form-screen .form-title {
+    font-family: var(--brush);
+    font-size: 26px;
+    color: var(--gold-ember);
+    margin: 6px 0 4px;
+    letter-spacing: 0.06em;
+  }
+  .form-screen .form-sub { font-size: 12px; color: var(--ink-mute); margin-bottom: 18px; }
+
+  .seg-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-bottom: 14px;
+    padding: 4px;
+    background: rgba(255,255,255,0.6);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+  .seg-3 button {
+    border: 0;
+    background: transparent;
+    padding: 9px;
+    border-radius: 8px;
+    font-size: 12px;
+    color: var(--ink-mute);
+  }
+  .seg-3 button.active {
+    background: linear-gradient(160deg, var(--gold-bright), var(--gold));
+    color: #fff;
+    box-shadow: 0 4px 12px var(--gold-glow);
+  }
+
+  .field-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 12px;
+  }
+  .field-grid .field.full { grid-column: 1 / -1; }
+  .field {
+    display: flex; flex-direction: column;
+  }
+  .field label {
+    font-size: 10px; letter-spacing: 0.16em; color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .field .input {
+    background: rgba(255,255,255,0.9);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 11px 12px;
+    font-size: 13px;
+    color: var(--ink);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .field .input .chev { color: var(--ink-mute); }
+  .field .input.placeholder { color: rgba(39,32,24,0.32); }
+
+  .gender-row { display: flex; gap: 10px; }
+  .gender-row .opt {
+    flex: 1;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.7);
+    text-align: center;
+    font-family: var(--brush);
+    font-size: 20px;
+    color: var(--ink-soft);
+  }
+  .gender-row .opt.active {
+    background: linear-gradient(160deg, var(--gold-bright), var(--gold));
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 4px 14px var(--gold-glow);
+  }
+
+  /* 顶部介绍栏 */
+  .desc-strip {
+    max-width: 1280px;
+    margin: 28px auto 0;
+    padding: 18px 22px;
+    background: rgba(255,255,255,0.55);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--ink-soft);
+  }
+  .desc-strip code {
+    background: rgba(166,124,82,0.10);
+    color: var(--gold-ember);
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-size: 12px;
+  }
+</style>
+</head>
+<body>
+
+<header class="doc-head">
+  <h1>灵 码 · 移 动 端</h1>
+  <p>Lingma · Mobile Design Mockup &nbsp;·&nbsp; v0.1 · 2026·05</p>
+  <p>iPhone 14 Pro 比例（393 × 852 css px）· 7 屏覆盖核心流程 · 单文件 HTML，无 JS 依赖</p>
+  <span class="tag">设 计 稿 · 待 落 地 到 React</span>
+</header>
+
+<main class="stage">
+
+  <!-- ─────────── ① 主页（与桌面端一致，仅响应式降级为单列） ─────────── -->
+  <div class="phone">
+    <div class="screen">
+      <div class="island"></div>
+      <div class="statusbar">
+        <span>9:41</span>
+        <span class="icons"><span>●●●</span><span>📶</span><span>🔋</span></span>
+      </div>
+      <div class="home-ind"></div>
+
+      <!-- 注：这屏内容比 phone 高，长按可在 mockup 内部滚动浏览 -->
+      <div class="view landing">
+        <!-- Header（与桌面端一致：Lingma Agent + 登录） -->
+        <div class="topbar">
+          <div class="brand-row">
+            <div class="brand-dot">☯</div>
+            <span class="brand-name">Lingma Agent</span>
+          </div>
+          <button class="btn-ghost" style="padding:7px 14px;">登录</button>
+        </div>
+
+        <!-- Hero：完全对齐桌面文案与排版（< lg 断点降级为单列） -->
+        <section class="lp-hero">
+          <h1 class="lp-h1">真正的命理术数智能体</h1>
+          <p class="lp-h1 pale">紫微 · 八字 · 奇门</p>
+          <p class="lp-h1 pale">尽在 Lingma</p>
+
+          <div class="lp-side">
+            <p class="lp-side-title">排盘・推演・洞察</p>
+            <p class="lp-side-desc">250+ 定制化命盘工具，追求每次推理的透明与严谨。</p>
+            <div class="lp-cta">
+              <button class="btn-gold lp-cta-main">开始对话</button>
+              <a class="lp-cta-sub">了解详情 ↓</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- divider -->
+        <div class="lp-div"></div>
+
+        <!-- Product 区块（桌面同款标题 + 截图，竖排） -->
+        <section class="lp-product">
+          <div class="lp-product-head">
+            <span class="lp-watermark">Product</span>
+            <h2 class="lp-product-title">像大师一样思考；<br/>像工程师一样输出。</h2>
+            <p class="lp-product-sub">多智能体驱动的AI分析系统</p>
+          </div>
+          <p class="lp-product-desc">
+            复刻大师级推演逻辑，结合社会现实与天时运势，根据您漫长人生路上的每一次经历与选择，找到那个独一无二的你。
+            多个专业AI智能体各司其职，追求每一步推理的严谨透明。
+          </p>
+          <!-- 截图（手机端仍展示真实截图） -->
+          <div class="lp-product-shot">
+            <div class="shot-bar"><span></span><span></span><span></span></div>
+            <div class="shot-grid">
+              <!-- 模拟 ChartPage：左 MY CHARTS / 中 追问 / 右 八字命盘 -->
+              <div class="shot-sidebar">
+                <div class="shot-row active">乾 示例·君</div>
+                <div class="shot-row">坤 谢婉之</div>
+                <div class="shot-row">乾 林嘉言</div>
+              </div>
+              <div class="shot-chat">
+                <div class="shot-bubble">问 …</div>
+                <div class="shot-bubble ai">仙 …</div>
+                <div class="shot-input">向仙师请教...</div>
+              </div>
+              <div class="shot-board">
+                <div class="shot-board-tabs"><b>八字</b><span>紫微</span><span>解</span></div>
+                <div class="shot-board-grid">
+                  <div>庚</div><div>甲</div><div class="hl">壬</div><div>丙</div>
+                  <div>午</div><div>申</div><div class="hl">子</div><div>午</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="lp-div"></div>
+
+        <!-- Three Systems：紫微 / 八字 / 奇门 三大卡片纵排 -->
+        <section class="lp-systems">
+          <h3 class="lp-sys-title">三大术数体系，验证每一步推演</h3>
+          <p class="lp-sys-sub">紫微斗数 · 子平八字 · 奇门遁甲，三大体系，250+ 定制化工具覆盖核心推演环节。</p>
+
+          <div class="lp-counters">
+            <div><b>3</b><small>术数体系</small></div>
+            <div><b>250+</b><small>定制化解盘工具</small></div>
+          </div>
+
+          <div class="lp-sys-card">
+            <div class="lp-sys-art" aria-hidden="true">
+              <svg viewBox="0 0 200 200">
+                <circle cx="100" cy="100" r="92" fill="none" stroke="#a39e93" stroke-width="0.5" stroke-dasharray="2 4" opacity="0.4"/>
+                <circle cx="100" cy="100" r="38" fill="none" stroke="#a39e93" stroke-width="0.5" opacity="0.8"/>
+                <path d="M 100,84 L 100,116 M 84,100 L 116,100" stroke="#a39e93" stroke-width="0.5"/>
+                <circle cx="100" cy="100" r="2.5" fill="#a39e93"/>
+                <circle cx="100" cy="62" r="2.5" fill="#a67c52"/>
+                <circle cx="138" cy="100" r="2.5" fill="#a67c52"/>
+                <circle cx="100" cy="138" r="2.5" fill="#a67c52"/>
+                <circle cx="62" cy="100" r="2.5" fill="#a67c52"/>
+              </svg>
+            </div>
+            <h4>紫微斗数 <small>Ziwei Doushu</small></h4>
+            <p>相传由宋代道家学者陈抟创立，集古代星相学之大成。紫微斗数侧重于心理分析与人生境遇的细腻刻画，被称为"细微入化"的预测学。</p>
+          </div>
+
+          <div class="lp-sys-card">
+            <div class="lp-sys-art" aria-hidden="true">
+              <svg viewBox="0 0 200 200">
+                <circle cx="100" cy="100" r="92" fill="none" stroke="#a39e93" stroke-width="0.5" stroke-dasharray="2 4" opacity="0.4"/>
+                <text x="100" y="32" font-size="8" fill="#a39e93" text-anchor="middle" font-family="serif">子</text>
+                <text x="168" y="100" font-size="8" fill="#a39e93" text-anchor="middle" font-family="serif">卯</text>
+                <text x="100" y="170" font-size="8" fill="#a39e93" text-anchor="middle" font-family="serif">午</text>
+                <text x="32"  y="100" font-size="8" fill="#a39e93" text-anchor="middle" font-family="serif">酉</text>
+                <polygon points="100,30 141.1,156.6 33.4,78.4 166.6,78.4 58.9,156.6" fill="none" stroke="#a39e93" stroke-width="0.5" opacity="0.55"/>
+              </svg>
+            </div>
+            <h4>子平八字 <small>Bazi · Four Pillars</small></h4>
+            <p>中国应用最广泛的命理推演体系。发轫于唐代李虚中，至宋代徐子平确立了以"日干"为核心、结合时柱推演的完善体系。</p>
+          </div>
+
+          <div class="lp-sys-card">
+            <div class="lp-sys-art" aria-hidden="true">
+              <svg viewBox="0 0 200 200">
+                <rect x="20" y="20" width="160" height="160" fill="none" stroke="#a39e93" stroke-width="0.5" opacity="0.4"/>
+                <line x1="20" y1="73" x2="180" y2="73" stroke="#a39e93" stroke-width="0.5" opacity="0.4"/>
+                <line x1="20" y1="127" x2="180" y2="127" stroke="#a39e93" stroke-width="0.5" opacity="0.4"/>
+                <line x1="73" y1="20" x2="73" y2="180" stroke="#a39e93" stroke-width="0.5" opacity="0.4"/>
+                <line x1="127" y1="20" x2="127" y2="180" stroke="#a39e93" stroke-width="0.5" opacity="0.4"/>
+                <text x="46"  y="55"  font-size="11" fill="#a67c52" text-anchor="middle" font-family="serif">巽</text>
+                <text x="100" y="55"  font-size="11" fill="#a67c52" text-anchor="middle" font-family="serif">离</text>
+                <text x="154" y="55"  font-size="11" fill="#a67c52" text-anchor="middle" font-family="serif">坤</text>
+                <text x="46"  y="108" font-size="11" fill="#a67c52" text-anchor="middle" font-family="serif">震</text>
+                <text x="100" y="108" font-size="13" fill="#8c6837" text-anchor="middle" font-family="serif">中</text>
+                <text x="154" y="108" font-size="11" fill="#a67c52" text-anchor="middle" font-family="serif">兑</text>
+                <text x="46"  y="162" font-size="11" fill="#a67c52" text-anchor="middle" font-family="serif">艮</text>
+                <text x="100" y="162" font-size="11" fill="#a67c52" text-anchor="middle" font-family="serif">坎</text>
+                <text x="154" y="162" font-size="11" fill="#a67c52" text-anchor="middle" font-family="serif">乾</text>
+              </svg>
+            </div>
+            <h4>奇门遁甲 <small>Qimen Dunjia</small></h4>
+            <p>古代帝王秘术，融合天文、易理、阴阳五行于九宫格之中。专长于决策选择、方位时机的择吉避凶。</p>
+          </div>
+        </section>
+
+        <!-- 底部 CTA -->
+        <section class="lp-foot-cta">
+          <h4>开启你的命盘</h4>
+          <p>注册需要 30 秒，第一张排盘自动生成 800 字推演报告。</p>
+          <button class="btn-gold" style="width: 100%; padding: 14px; font-size: 14px; border-radius: 14px;">立 即 开 始</button>
+        </section>
+
+        <footer class="lp-foot">
+          © 2026 Lingma · 真正的命理术数智能体<br/>
+          紫微 · 八字 · 奇门，尽在 Lingma
+        </footer>
+      </div>
+    </div>
+    <div class="screen-label"><b>①</b>主页 / Landing（与桌面端同源）</div>
+  </div>
+
+
+  <!-- ─────────── ② 登录半弹窗 ─────────── -->
+  <div class="phone">
+    <div class="screen">
+      <div class="island"></div>
+      <div class="statusbar">
+        <span>9:41</span>
+        <span class="icons"><span>●●●</span><span>📶</span><span>🔋</span></span>
+      </div>
+      <div class="home-ind"></div>
+
+      <!-- 后景：模糊后的主页 -->
+      <div class="view" style="filter: blur(1.5px); transform: scale(1.02); transform-origin: top;">
+        <div class="topbar">
+          <div class="brand-row"><div class="brand-dot">☯</div><span class="brand-name">Lingma</span></div>
+        </div>
+        <h1 class="hero-title">真正的命理<br/>术数智能体</h1>
+        <p class="hero-sub">排盘・推演・洞察</p>
+      </div>
+
+      <div class="modal-dim"></div>
+
+      <div class="modal">
+        <div class="grip"></div>
+        <h3>登 录</h3>
+        <p class="h-sub">欢迎回到 Lingma · 仙师恭候多时</p>
+
+        <div class="form-field">
+          <label>用 户 名</label>
+          <input value="lingma_user" />
+        </div>
+        <div class="form-field">
+          <label>密 码</label>
+          <input type="password" value="••••••••" />
+        </div>
+
+        <button class="full-cta">入 局</button>
+
+        <div class="switch-mode">
+          还没有账号？<a>立即注册</a>
+        </div>
+      </div>
+    </div>
+    <div class="screen-label"><b>②</b>登录 / Login Sheet</div>
+  </div>
+
+
+  <!-- ─────────── ③ 命主列表 / AppEntry ─────────── -->
+  <div class="phone">
+    <div class="screen">
+      <div class="island"></div>
+      <div class="statusbar">
+        <span>9:41</span>
+        <span class="icons"><span>●●●</span><span>📶</span><span>🔋</span></span>
+      </div>
+      <div class="home-ind"></div>
+
+      <div class="view">
+        <div class="topbar">
+          <div class="brand-row"><div class="brand-dot">☯</div><span class="brand-name">星 命 阁</span></div>
+          <div class="user-pill"><div class="ava">Z</div>zhangzs</div>
+        </div>
+
+        <div class="section-title">我 的 命 盘 <small>MY CHARTS · 4</small></div>
+
+        <div class="profile-item active">
+          <div class="gx m">乾</div>
+          <div class="meta">
+            <div class="name">示 例 · 君</div>
+            <div class="sub">1990·8·15 · 申时 · 北京</div>
+          </div>
+          <span class="dot">●</span>
+        </div>
+        <div class="profile-item">
+          <div class="gx f">坤</div>
+          <div class="meta">
+            <div class="name">谢 婉 之</div>
+            <div class="sub">1995·3·22 · 卯时 · 上海</div>
+          </div>
+        </div>
+        <div class="profile-item">
+          <div class="gx m">乾</div>
+          <div class="meta">
+            <div class="name">林 嘉 言</div>
+            <div class="sub">1988·11·07 · 子时 · 杭州</div>
+          </div>
+        </div>
+        <div class="profile-item">
+          <div class="gx f">坤</div>
+          <div class="meta">
+            <div class="name">苏 念</div>
+            <div class="sub">2001·6·30 · 午时 · 成都</div>
+          </div>
+        </div>
+
+        <button class="add-btn">＋  新 建 命 盘</button>
+
+        <p style="margin-top: 20px; font-size: 11px; color: var(--ink-mute); text-align: center; font-style: italic; line-height: 1.7;">
+          长按命盘可编辑 / 删除<br/>下拉刷新可同步最新报告
+        </p>
+      </div>
+    </div>
+    <div class="screen-label"><b>③</b>命主列表 / App Entry</div>
+  </div>
+
+
+  <!-- ─────────── ④ 李仙师追问（聊天） ─────────── -->
+  <div class="phone">
+    <div class="screen">
+      <div class="island"></div>
+      <div class="statusbar">
+        <span>9:41</span>
+        <span class="icons"><span>●●●</span><span>📶</span><span>🔋</span></span>
+      </div>
+      <div class="home-ind"></div>
+
+      <div class="view" style="bottom: 130px;">
+        <div class="chart-header">
+          <div class="gx" style="width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:rgba(141,117,191,0.14);color:var(--violet);border:1px solid rgba(141,117,191,0.30);font-family:var(--brush);font-size:14px;">乾</div>
+          <div class="who" style="flex:1">
+            <div class="n">示 例 · 君</div>
+            <div class="b">1990·8·15 · 申时</div>
+          </div>
+          <span class="swap">⇄</span>
+        </div>
+
+        <div class="chat-header">
+          <div class="ava">仙</div>
+          <div>
+            <div class="name">命 理 追 问</div>
+            <div class="status">李 仙 师 · 在 线</div>
+          </div>
+        </div>
+
+        <div class="msg from-me">
+          <div class="bubble">老师好，我今年想跳槽到新能源行业，请问时机如何？</div>
+        </div>
+
+        <div class="msg from-ai">
+          <div class="ava-sm">仙</div>
+          <div class="bubble">
+            <strong>总 览</strong>：今年丙午流年，与您命中日主壬水形成水火交战，主"机遇与拉扯并存"。<br/><br/>
+            分点拆解：<br/>
+            ① <strong>大运层面</strong>，正处食神生财之位，本身就利于换轨；<br/>
+            ② 新能源属"火 / 金"混合行业，对您命局五行的金气是补益；<br/>
+            ③ 但下半月有<strong>申子半合水局</strong>，宜在六、九两月内做决定，错过则需等明春。<span class="typing-cursor"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="input-row">
+        <input value="如果选择留在原公司呢？" />
+        <button class="send">问</button>
+      </div>
+
+      <div class="tabbar">
+        <div class="tab active"><span class="glyph">问</span>追问</div>
+        <div class="tab"><span class="glyph">卦</span>命盘</div>
+        <div class="tab"><span class="glyph">解</span>解盘</div>
+        <div class="tab"><span class="glyph">人</span>我的</div>
+      </div>
+    </div>
+    <div class="screen-label"><b>④</b>李仙师追问 / Chat</div>
+  </div>
+
+
+  <!-- ─────────── ⑤ 八字命盘 ─────────── -->
+  <div class="phone">
+    <div class="screen">
+      <div class="island"></div>
+      <div class="statusbar">
+        <span>9:41</span>
+        <span class="icons"><span>●●●</span><span>📶</span><span>🔋</span></span>
+      </div>
+      <div class="home-ind"></div>
+
+      <div class="view" style="bottom: 70px;">
+        <div class="chart-header">
+          <div class="gx">乾</div>
+          <div class="who">
+            <div class="n">示 例 · 君</div>
+            <div class="b">1990·8·15 · 申时</div>
+          </div>
+          <span class="swap">⇄</span>
+        </div>
+
+        <div class="seg">
+          <button class="active">八 字</button>
+          <button>紫 微</button>
+          <button>K 线</button>
+        </div>
+
+        <div class="bazi-grid">
+          <div class="row-h" style="display:contents;">
+            <div class="cell">柱</div><div class="cell">年</div><div class="cell">月</div><div class="cell">日</div><div class="cell">时</div>
+          </div>
+          <div style="display:contents;">
+            <div class="cell col-l">天<br/>干</div>
+            <div class="cell stem">庚</div>
+            <div class="cell stem">甲</div>
+            <div class="cell stem day">壬</div>
+            <div class="cell stem">丙</div>
+          </div>
+          <div style="display:contents;">
+            <div class="cell col-l">地<br/>支</div>
+            <div class="cell branch">午</div>
+            <div class="cell branch">申</div>
+            <div class="cell branch day">子</div>
+            <div class="cell branch">午</div>
+          </div>
+          <div style="display:contents;">
+            <div class="cell col-l">十<br/>神</div>
+            <div class="cell small">偏印</div>
+            <div class="cell small">食神</div>
+            <div class="cell small" style="color:var(--cinnabar);font-weight:600">日主</div>
+            <div class="cell small">偏财</div>
+          </div>
+          <div style="display:contents;">
+            <div class="cell col-l">藏<br/>干</div>
+            <div class="cell small">丁己</div>
+            <div class="cell small">庚壬戊</div>
+            <div class="cell small">癸</div>
+            <div class="cell small">丁己</div>
+          </div>
+          <div style="display:contents;">
+            <div class="cell col-l">纳<br/>音</div>
+            <div class="cell small">路旁土</div>
+            <div class="cell small">泉中水</div>
+            <div class="cell small">桑柘木</div>
+            <div class="cell small">天河水</div>
+          </div>
+        </div>
+
+        <div class="five-elements">
+          <div class="fe-title">五 行 分 布 · FIVE ELEMENTS</div>
+          <div class="fe-bar">
+            <div class="row"><span>木</span><div class="track"><div class="fill" style="width:25%"></div></div><span class="num">1</span></div>
+            <div class="row"><span>火</span><div class="track"><div class="fill" style="width:50%"></div></div><span class="num">2</span></div>
+            <div class="row"><span>土</span><div class="track"><div class="fill" style="width:25%"></div></div><span class="num">1</span></div>
+            <div class="row"><span>金</span><div class="track"><div class="fill" style="width:50%"></div></div><span class="num">2</span></div>
+            <div class="row"><span>水</span><div class="track"><div class="fill" style="width:50%"></div></div><span class="num">2</span></div>
+          </div>
+        </div>
+
+        <div class="kline-mini">
+          <div class="title"><span>人 生 K 线 · 节 选</span><span>1990–2090</span></div>
+          <!-- 简化的 inline svg 折线 -->
+          <svg viewBox="0 0 320 100" width="100%" height="80" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="kgrad" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0%"  stop-color="rgba(166,124,82,0.45)" />
+                <stop offset="100%" stop-color="rgba(166,124,82,0)" />
+              </linearGradient>
+            </defs>
+            <!-- 网格 -->
+            <line x1="0" y1="50" x2="320" y2="50" stroke="rgba(166,124,82,0.18)" stroke-dasharray="2 4"/>
+            <!-- 填充 -->
+            <path d="M0,70 L30,55 60,62 90,40 120,46 150,28 180,36 210,18 240,30 270,42 300,32 320,38 320,100 0,100 Z" fill="url(#kgrad)"/>
+            <!-- 折线 -->
+            <path d="M0,70 L30,55 60,62 90,40 120,46 150,28 180,36 210,18 240,30 270,42 300,32 320,38"
+                  fill="none" stroke="#a67c52" stroke-width="1.8" stroke-linejoin="round"/>
+            <!-- 关键点 -->
+            <circle cx="180" cy="36" r="3" fill="#c44a3e"/>
+            <circle cx="210" cy="18" r="3" fill="#c44a3e"/>
+            <text x="200" y="12" font-size="9" fill="#c44a3e" text-anchor="middle">36 岁 · 上行峰</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="tabbar">
+        <div class="tab"><span class="glyph">问</span>追问</div>
+        <div class="tab active"><span class="glyph">卦</span>命盘</div>
+        <div class="tab"><span class="glyph">解</span>解盘</div>
+        <div class="tab"><span class="glyph">人</span>我的</div>
+      </div>
+    </div>
+    <div class="screen-label"><b>⑤</b>八字命盘 / Chart</div>
+  </div>
+
+
+  <!-- ─────────── ⑥ 命理解盘 ─────────── -->
+  <div class="phone">
+    <div class="screen">
+      <div class="island"></div>
+      <div class="statusbar">
+        <span>9:41</span>
+        <span class="icons"><span>●●●</span><span>📶</span><span>🔋</span></span>
+      </div>
+      <div class="home-ind"></div>
+
+      <div class="view" style="bottom: 70px;">
+        <div class="chart-header">
+          <div class="gx">乾</div>
+          <div class="who">
+            <div class="n">示 例 · 君</div>
+            <div class="b">1990·8·15 · 申时</div>
+          </div>
+          <span class="swap">⇄</span>
+        </div>
+
+        <div class="seg">
+          <button>八 字</button>
+          <button>紫 微</button>
+          <button class="active">解 盘</button>
+        </div>
+
+        <div class="report">
+          <h1>初 次 推 演</h1>
+
+          <div class="quote">
+            水生壬子，月透甲庚，金水相涵而日主清。<br/>
+            然时逢丙午之火，犹如玉照寒潭——<br/>
+            智者，宜以柔克刚，借势而非争势。
+          </div>
+
+          <h2>一、命盘速览</h2>
+          <p>
+            年柱庚午、月柱甲申、日柱壬子、时柱丙午。日主壬水生于申月，得令气旺；地支申子半合水局，水气尤足。<br/>
+            五行：木1 · 火2 · 土1 · 金2 · 水2，整体均衡偏寒，喜火土暖局。
+          </p>
+
+          <h2>二、性格特质</h2>
+          <p>
+            内蕴而不外露，思虑深远而行事克制。壬水之人善谋而能容，遇大事则定，遇小事则疏。
+            日支子水为羊刃，决断力强，但需警惕"过刚易折"，宜以"柔水绕石"之态处人际。
+          </p>
+
+          <h2>三、十年大运梗概</h2>
+          <p>
+            起运 7 岁，行至 27 岁交入第三步丁亥大运，财官两旺，是<strong>事业筑基期</strong>。
+            37 岁戊子大运，伤官见印，宜专精一域、不宜频换轨道。
+          </p>
+
+          <h2>四、行动建议</h2>
+          <ul>
+            <li>春夏养阳、秋冬潜藏，关键决策避丑月（农历十二月）。</li>
+            <li>地理上利北方与东北，事业方位宜偏东南。</li>
+            <li>金水属性人为贵人，土火属性人为助力。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tabbar">
+        <div class="tab"><span class="glyph">问</span>追问</div>
+        <div class="tab"><span class="glyph">卦</span>命盘</div>
+        <div class="tab active"><span class="glyph">解</span>解盘</div>
+        <div class="tab"><span class="glyph">人</span>我的</div>
+      </div>
+    </div>
+    <div class="screen-label"><b>⑥</b>命理解盘 / Report</div>
+  </div>
+
+
+  <!-- ─────────── ⑦ 新建命盘表单 ─────────── -->
+  <div class="phone">
+    <div class="screen">
+      <div class="island"></div>
+      <div class="statusbar">
+        <span>9:41</span>
+        <span class="icons"><span>●●●</span><span>📶</span><span>🔋</span></span>
+      </div>
+      <div class="home-ind"></div>
+
+      <div class="view form-screen" style="bottom: 90px;">
+        <div class="topbar">
+          <button class="btn-ghost">← 返回</button>
+          <button class="btn-ghost" style="opacity:0.5">重置</button>
+        </div>
+
+        <h2 class="form-title">新 建 命 盘</h2>
+        <p class="form-sub">填写出生信息，自动完成排盘 + 初次推演</p>
+
+        <div class="seg-3">
+          <button class="active">阳 历</button>
+          <button>农 历</button>
+          <button>八 字</button>
+        </div>
+
+        <div style="margin-bottom:14px">
+          <label style="font-size:10px;letter-spacing:0.16em;color:var(--gold);margin-bottom:6px;display:block;">性 别</label>
+          <div class="gender-row">
+            <div class="opt active">乾 · 男</div>
+            <div class="opt">坤 · 女</div>
+          </div>
+        </div>
+
+        <div class="field-grid">
+          <div class="field full">
+            <label>姓 名</label>
+            <div class="input"><span>示 例 · 君</span></div>
+          </div>
+
+          <div class="field">
+            <label>出 生 年</label>
+            <div class="input"><span>1990</span><span class="chev">▾</span></div>
+          </div>
+          <div class="field">
+            <label>月</label>
+            <div class="input"><span>8</span><span class="chev">▾</span></div>
+          </div>
+          <div class="field">
+            <label>日</label>
+            <div class="input"><span>15</span><span class="chev">▾</span></div>
+          </div>
+          <div class="field">
+            <label>时 辰</label>
+            <div class="input"><span>申 时</span><span class="chev">▾</span></div>
+          </div>
+
+          <div class="field full">
+            <label>出 生 地 · 选 填</label>
+            <div class="input placeholder"><span>选择省份 / 城市</span><span class="chev">▾</span></div>
+          </div>
+        </div>
+
+        <p style="font-size:11px;color:var(--ink-mute);line-height:1.7;margin-top:16px;font-style:italic;text-align:center;">
+          时辰不确定？可先选「子时」<br/>排出八字后再凭性格细调
+        </p>
+      </div>
+
+      <button class="add-btn" style="position:absolute;left:18px;right:18px;bottom:14px;width:auto;">
+        开 始 排 盘  →
+      </button>
+    </div>
+    <div class="screen-label"><b>⑦</b>新建命盘 / Profile Form</div>
+  </div>
+
+</main>
+
+<section class="desc-strip">
+  <strong style="color:var(--gold-ember)">设计要点</strong><br/>
+  · 整套延续现有桌面端的「Lingma 暖米色」语言：<code>#f3f2ed</code> 米色底、<code>#a67c52</code> 棕金主色、毛笔体作装饰；<br/>
+  · 工作台用底部 Tab Bar 替代桌面的三栏布局：<b>追问 / 命盘 / 解盘 / 我的</b>，单手操作；<br/>
+  · 命主切换从桌面左栏改为顶部"⇄"按钮 + 抽屉/弹窗（屏 ③ 同时担任"命主列表"主入口）；<br/>
+  · 聊天屏键盘弹起时输入框上浮，Tab Bar 隐藏，让 AI 流式输出区占满；<br/>
+  · 命盘屏在小屏下把"八字四柱、紫微、K线"做成横向 segment 切换，而非纵向堆叠，减少滚动；<br/>
+  · 登录、新建命盘统一为<b>底部半弹</b>（Sheet Modal），符合 iOS 习惯；<br/>
+  · 字体：Inter + Noto Sans SC（UI）· Ma Shan Zheng / ZCOOL XiaoWei（毛笔体装饰）。
+  <br/><br/>
+  <strong style="color:var(--gold-ember)">下一步</strong> 你拍板视觉方向之后，我会按这套设计在现有 React 工程里加：① <code>responsive</code> 重构 LandingPage + ChartPage；② 一个新组件 <code>&lt;MobileTabBar /&gt;</code>；③ 把 ProfileFormModal / LoginModal 改成"小屏底部半弹、大屏中央居中"两套断点。
+</section>
+
+</body>
+</html>
